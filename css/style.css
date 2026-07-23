@@ -388,6 +388,13 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
 }
+/* Covers fade in over the shot's own background as they decode — automatic, no
+   per-image color needed. Scoped to .js so images always show without JS. */
+.js .case-card__right .shot img { opacity: 0; }
+.js .case-card__right .shot img.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js .case-card__right .shot img { opacity: 1; }
+}
 
 /* Optional thin outline on a cover — enabled per image via card_images
    `outline:` in the case markdown. Colour comes from --shot-outline (set
@@ -645,7 +652,7 @@ html.js .stagger.is-visible > *:nth-child(4) { transition-delay: 0.15s; }
 html.js .stagger.is-visible > *:nth-child(5) { transition-delay: 0.20s; }
 
 /* Transition declarations (harmless on all devices). */
-.case-card__right .shot img { transition: transform 0.4s var(--ease-out), filter 0.3s var(--ease-out); }
+.case-card__right .shot img { transition: transform 0.4s var(--ease-out), filter 0.3s var(--ease-out), opacity 0.5s ease; }
 
 /* Soft "sunlight" that highlights the area under the cursor on a hovered cover.
    Position (--lx/--ly) is set by JS; it fades in on hover. Lightweight — just a
