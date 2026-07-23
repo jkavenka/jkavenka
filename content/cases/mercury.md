@@ -56,7 +56,7 @@ blocks:
       I used ProtoPie to make the prototypes feel real, which really helped during testing since the managers expected the calculations to be spot-on with their inputs. It was great to hear a user say during a test, “Wow, I thought this was a real app! When's it going to launch?”
 
   - fig: 2
-    title: "TODO — screenshot caption"
+    title: "Replacing Excel"
     features:
       - "We made heavy use of progressive disclosure, in-built checks, default values, auto-suggestions — things unavailable in Excel and greatly improving the experience;"
       - "And designed a mobile app for top managers as well."
