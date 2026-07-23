@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   Genia Yakovenko — Portfolio
+   Design tokens & styles derived 1:1 from the Figma source.
+   Grid: 6 columns · 16px margin · 24px gutter · 1280px frame.
+   ========================================================================== */
+
+:root {
+  /* Colours */
+  --text-primary: #14063a;
+  --text-secondary: #433862;
+  --text-inverse: #ffffff;
+  --border-divider: #dee5ec;
+  --bg: #ffffff;
+
+  /* Aurora shimmer palette — lighter, bluer relatives of the site's purple.
+     Used only by the title hover effect. */
+  --shimmer-1: #A9B9B7;   
+  --shimmer-2: #E9D9B9;   
+  --shimmer-3: #74919C;   
+  --shimmer-4: #C4B192;  
+  --shimmer-5: #C6D3DF;  
+
+  /* Grid */
+  --frame: 1280px;      /* full frame width          */
+  --margin: 16px;       /* outer margin              */
+  --gutter: 24px;       /* column gutter             */
+  --content: 1248px;    /* frame - 2*margin          */
+  --col: 188px;         /* (content - 5*gutter) / 6  */
+  --col-left: 400px;    /* 2 cols + 1 gutter         */
+  --col-right: 824px;   /* 4 cols + 3 gutters        */
+
+  /* Fonts */
+  --font-serif: "Averia Serif Libre", Georgia, serif;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-lato: "Lato", var(--font-sans);
+  --font-hand: "Just Me Again Down Here", cursive;   /* memory-lane card name */
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+  padding-top: 4px;
+}
+
+/* ---------- Type helpers ---------- */
+.t-display {              /* Genia / project name */
+  font-family: var(--font-serif);
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -1.68px;
+  font-weight: 400;
+}
+.t-h30 {                  /* section titles */
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+.t-caps {                 /* tags */
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+.t-card-title {           /* case card title */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.t-base {                 /* case hero + section body */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.t-body {                 /* hero subtitle, section subtitle */
+  font-size: 16px;
+  line-height: 1.4;
+}
+.t-cap16 {                /* screenshot section title */
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.t-cap13 {                /* card desc, feature list, values */
+  font-size: 13px;
+  line-height: 1.25;
+}
+.t-secondary { color: var(--text-secondary); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+  padding: 4px var(--margin);
+  max-width: var(--frame);
+  margin: 0 auto;
+}
+.header__logo { width: 37px; height: 54px; }
+.header__logo img { width: 100%; height: 100%; }
+.header__icon { width: 24px; height: 24px; }
+.header__icon img { width: 100%; height: 100%; object-fit: contain; }
+
+.email {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  padding: 4px 6px 4px 8px;
+  cursor: pointer;
+  border: 0;
+}
+.email__text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+/* copy & check are stacked; they cross-fade + scale when copied and back again */
+.email__icon { position: relative; z-index: 1; width: 12px; height: 12px; }
+.email__copy,
+.email__check {
+  position: absolute;
+  inset: 0;
+  width: 12px;
+  height: 12px;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.email__copy { opacity: 0.7; transform: scale(1); }
+.email__check { opacity: 0; transform: scale(0.5); }
+.email.is-copied .email__copy { opacity: 0; transform: scale(0.5); }
+.email.is-copied .email__check { opacity: 1; transform: scale(1); }
+
+/* ==========================================================================
+   Home — hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 240px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.hero__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 0;               /* stay behind the grain + text */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  pointer-events: none;
+}
+/* "Grainient" clouds — two pure-CSS layers over the hero photo:
+   (1) a fine white-blue grain (::before, static), and
+   (2) a soft white-blue haze that slowly drifts and fluctuates like thin
+       clouds (::after, animated). Both use an inline SVG fractal-noise, tinted
+       and screen-blended so they read as light mist. Tune with the vars below. */
+.hero {
+  --grain-opacity: 0.6;   /* fine grain strength     */
+  --grain-size: 50px;     /* fine grain scale (px)   */
+
+  /* --- drifting cloud haze — experiment freely with these --- */
+  --haze-color-1: #fffffb;   /* lighter cloud tone                          */
+  --haze-color-2: #79a5de;   /* deeper cloud tone                           */
+  --haze-opacity: 0.7;      /* overall strength (0–1)                      */
+  --haze-blend: multiply;      /* screen = whiten · soft-light · overlay ·
+                                multiply = darken · normal = flat overlay   */
+}
+/* Bird: hovers above the clouds photo, below the grain/haze, top-right. */
+/* wrapper carries the "shy" nudge away from the cursor (JS sets --shy-x/y) */
+.hero__bird {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  right: 56px;
+  width: 40px;
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: translate(var(--shy-x, 0px), var(--shy-y, 0px));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* image carries the gentle float (kept separate so the two don't overwrite each other) */
+.hero__bird-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bird-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+.hero::before,
+.hero::after { content: ""; position: absolute; pointer-events: none; }
+/* (1) fine white-blue grain */
+.hero::before {
+  inset: 0;
+  z-index: 2;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.88 0 0 0 0 0.94 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: var(--grain-size) var(--grain-size);
+  /* film flicker — jumps between grain offsets (the tile repeats, so it loops
+     seamlessly). Change 0.7s for faster/slower shimmer. */
+  animation: grain-flicker 0.5s steps(1) infinite;
+}
+/* (2) drifting white-blue clouds — oversized so the transform never shows an edge */
+.hero::after {
+  top: -20%; left: -20%; width: 140%; height: 140%;
+  z-index: 3;
+  opacity: var(--haze-opacity);
+  mix-blend-mode: var(--haze-blend);
+  /* Colour is plain CSS (tweak the --haze-color vars above). The SVG noise is
+     used only as a MASK that carves the colour into soft cloud shapes — so you
+     never have to touch the encoded SVG to recolour the haze. */
+  background: linear-gradient(120deg, var(--haze-color-1), var(--haze-color-2));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  /* One oversized, NON-tiled mask (no repeat = no seams). It's bigger than the
+     layer, so we can slide the cloud "window" inside it without revealing an edge. */
+  -webkit-mask-size: 170% 170%; mask-size: 170% 170%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  /* Two motions on different (non-matching) periods = organic, non-repeating:
+     (a) the cloud window wanders around inside the mask;
+     (b) the whole layer sways + breathes on a different clock.
+     Tune apparent speed with the two durations below (lower = faster). */
+  animation:
+    hero-clouds-drift 38s ease-in-out infinite,
+    hero-clouds-float 25s ease-in-out infinite;
+  will-change: transform, opacity, -webkit-mask-position;
+}
+/* (a) wander the cloud window inside the oversized mask — never reaches an edge */
+@keyframes hero-clouds-drift {
+  0%   { -webkit-mask-position: 22% 30%; mask-position: 22% 30%; }
+  30%  { -webkit-mask-position: 68% 48%; mask-position: 68% 48%; }
+  55%  { -webkit-mask-position: 40% 72%; mask-position: 40% 72%; }
+  80%  { -webkit-mask-position: 60% 25%; mask-position: 60% 25%; }
+  100% { -webkit-mask-position: 22% 30%; mask-position: 22% 30%; }
+}
+/* (b) gentle sway + scale + opacity breathing (start == end to loop cleanly) */
+@keyframes hero-clouds-float {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04);        opacity: calc(var(--haze-opacity) * 0.8); }
+  20%  { transform: translate3d(-2%, 0.8%, 0) scale(1.07);   opacity: var(--haze-opacity); }
+  45%  { transform: translate3d(1.4%, -1.2%, 0) scale(1.05); opacity: calc(var(--haze-opacity) * 0.9); }
+  70%  { transform: translate3d(2%, 0.6%, 0) scale(1.08);    opacity: var(--haze-opacity); }
+  100% { transform: translate3d(0, 0, 0) scale(1.04);        opacity: calc(var(--haze-opacity) * 0.8); }
+}
+@keyframes bird-float {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(2px, -5px) rotate(-1deg); }
+  50%  { transform: translate(0, -9px) rotate(0deg); }
+  75%  { transform: translate(-2px, -4px) rotate(0.6deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes grain-flicker {
+  0%   { background-position: 0 0; }
+  20%  { background-position: -48px 30px; }
+  40%  { background-position: 36px -42px; }
+  60%  { background-position: -30px -60px; }
+  80%  { background-position: 54px 18px; }
+  100% { background-position: 0 0; }
+}
+.hero__title {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.hero__caption {
+  display: flex;
+  gap: 2px;
+  align-items: baseline;
+  padding-left: 2px;
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--text-secondary);
+}
+.hero__caption .ipa { font-family: var(--font-lato); }
+.hero__subtitle {
+  position: absolute;
+  z-index: 4;
+  right: 24px;
+  bottom: 8px;
+  width: 367px;
+  text-align: right;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Home — selected work
+   ========================================================================== */
+.work { display: flex; flex-direction: column; gap: 40px; }
+.work__head {
+  padding-left: 424px;
+  position: relative;
+}
+/* Title + marker wrapper: marker hangs to the left on desktop. */
+.head-title { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.head-title .flower { position: absolute; left: -23px; top: 6px; width: 16px; height: 16px; }
+.section-title-sub { color: var(--text-secondary); font-size: 16px; line-height: 1.4; margin-top: 2px; }
+
+/* Case card */
+.case-card {
+  display: flex;
+  gap: var(--gutter);
+  align-items: stretch;
+  border-top: 1px solid var(--border-divider);
+  padding-top: 32px;
+}
+.case-card__left {
+  width: var(--col-left);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 var(--col-left);
+}
+.case-card__desc { display: flex; flex-direction: column; gap: 8px; }
+.case-card__desc p { margin: 0; }
+.case-card__desc .desc-text { width: 360px; max-width: 100%; color: var(--text-secondary); }
+.case-card__tags {
+  display: flex;
+  gap: var(--gutter);
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.case-card__right {
+  width: var(--col-right);
+  flex: 0 0 var(--col-right);
+  height: 320px;
+  display: flex;
+  gap: 8px;
+}
+.case-card__right .shot {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #1f1e1d;
+}
+.case-card__right .shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Optional thin outline on a cover — enabled per image via card_images
+   `outline:` in the case markdown. Colour comes from --shot-outline (set
+   inline by build.js). Drawn on top of the image so it reads as a hairline
+   frame; keeps covers with a white background from bleeding into the page. */
+.case-card__right .shot--outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid var(--shot-outline, rgba(0, 0, 0, 0.08));
+}
+
+/* ==========================================================================
+   Home — "What I'm really good at"
+   ========================================================================== */
+.piece { display: flex; gap: var(--gutter); align-items: stretch; }
+.piece__title {
+  position: relative;
+  width: var(--col-left);
+  flex: 0 0 var(--col-left);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--gutter);
+  padding: 0 16px 16px;
+  overflow: hidden;
+  min-height: 240px;
+}
+.piece__title img.bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.piece__title::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(75,86,60,0) 0%, rgba(36,43,26,0.8) 100%);
+}
+.piece__title h2 { position: relative; z-index: 2; color: var(--text-inverse); width: 229px; margin: 0; }
+.piece__right {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  padding: 16px 0;
+}
+.cookies { display: flex; gap: var(--gutter); }
+.cookie { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gutter); justify-content: center; }
+.cookie__img {
+  width: 140px; height: 105px;
+  display: flex; align-items: center; justify-content: center;
+}
+.cookie__img img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.cookie__text { display: flex; flex-direction: column; gap: 8px; }
+.cookie__text h3 { margin: 0; font-weight: 500; font-size: 20px; line-height: 1.1; }
+.cookie__text p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.25; }
+.piece__note {
+  border-top: 1px solid var(--border-divider);
+  padding-top: 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.25;
+}
+.piece__note a { text-decoration: underline; }
+
+/* ==========================================================================
+   Case page
+   ========================================================================== */
+.case-hero {
+  display: flex;
+  gap: 0; /* panel & meta are adjacent; the 24px gutter comes from the meta's
+             own padding-left, so its content lands on the column-3 grid line
+             (424px) — aligned with the text sections below. */
+  height: 240px;
+  align-items: stretch;
+}
+.case-hero__panel {
+  position: relative;
+  width: var(--col-left);
+  flex: 0 0 var(--col-left);
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #7a3cff;
+}
+.case-hero__panel img.bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+.case-hero__panel canvas.hero-lamps {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; z-index: 0;
+}
+.case-hero__panel .name,
+.case-hero__panel .case-study { position: relative; z-index: 1; color: var(--hero-text, var(--text-inverse)); margin: 0; }
+/* caps label sits at the bottom-left of the panel, aligned under the name */
+.case-hero__panel .case-study { text-align: left; }
+.case-hero__meta {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.case-hero__meta .lead { margin: 0; width: 100%; }
+.case-hero__list { display: flex; gap: 40px; padding-top: 8px; }
+.case-hero__list .thing { display: flex; flex-direction: column; gap: 2px; }
+.case-hero__list .label { font-weight: 600; font-size: 13px; line-height: 1.25; color: var(--text-primary); margin: 0; }
+.case-hero__list .value { font-weight: 400; font-size: 13px; line-height: 1.25; color: var(--text-secondary); margin: 0; }
+.case-hero__list .value a { color: inherit; text-decoration: underline; text-underline-offset: 2px; transition: color 0.15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .case-hero__list .value a:hover { color: var(--text-primary); } }
+
+/* Text sections */
+.section-group { display: flex; flex-direction: column; gap: 40px; padding-right: 24px; }
+.text-section {
+  position: relative;
+  padding-left: 424px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.text-section .body { max-width: 800px; font-size: 16px; line-height: 1.4; }
+.text-section .body p { margin: 0 0 8px; }
+.text-section .body p:last-child { margin-bottom: 0; }
+
+/* Screenshot sections */
+.shot-section { display: flex; flex-direction: column; gap: 24px; }
+.shot-section__head { padding-left: 212px; }
+.shot-section__title {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.shot-section__title .fig {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.1;
+  width: 40px;
+  flex: 0 0 40px;
+}
+.shot-section__features {
+  padding-left: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.25;
+}
+.shot-section__features p { margin: 0; }
+.shot-section__img img { width: 100%; height: auto; }
+.shot-anim-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.shot-anim-row .shot-anim {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 420 / 280;
+  border: 0;
+  display: block;
+  border-radius: 0;
+  background: #170634;
+}
+
+/* Back link */
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 24px 0 0;
+  padding-left: 212px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.backlink a { text-decoration: underline; }
+
+/* Prev / next case navigation */
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+}
+.case-nav__link { display: flex; flex-direction: column; gap: 2px; max-width: 46%; }
+.case-nav__next { text-align: right; align-items: flex-end; margin-left: auto; }
+.case-nav__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.15s var(--ease-out);
+}
+/* name styling comes from .t-h30; keep this hook for the mobile size override */
+.case-nav__name { color: var(--text-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .case-nav__link:hover .case-nav__label { color: var(--text-primary); }
+  /* shimmer the project name when hovering anywhere on the prev/next link */
+  .case-nav__link:hover .case-nav__name.shimmer::after { opacity: 1; animation: aurora-shimmer 7s ease-in-out infinite; }
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 72px;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--border-divider);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Motion — "whisper-quiet": scroll reveals (fade + rise) and gentle hovers.
+   Uses transform/opacity only (GPU-composited). Honors prefers-reduced-motion.
+   ========================================================================== */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --reveal-dur: 0.22s; }
+
+/* Scroll reveal — the hidden initial state applies only when JS is on, so
+   visitors without JS always see the content. */
+html.js .reveal-target {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--reveal-dur) var(--ease-out), transform var(--reveal-dur) var(--ease-out);
+}
+html.js .reveal-target.is-visible { opacity: 1; transform: none; }
+
+/* Stagger — list children cascade in once their group scrolls into view. */
+html.js .stagger > * {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--reveal-dur) var(--ease-out), transform var(--reveal-dur) var(--ease-out);
+}
+html.js .stagger.is-visible > * { opacity: 1; transform: none; }
+html.js .stagger.is-visible > *:nth-child(2) { transition-delay: 0.05s; }
+html.js .stagger.is-visible > *:nth-child(3) { transition-delay: 0.10s; }
+html.js .stagger.is-visible > *:nth-child(4) { transition-delay: 0.15s; }
+html.js .stagger.is-visible > *:nth-child(5) { transition-delay: 0.20s; }
+
+/* Transition declarations (harmless on all devices). */
+.case-card__right .shot img { transition: transform 0.4s var(--ease-out), filter 0.3s var(--ease-out); }
+
+/* Soft "sunlight" that highlights the area under the cursor on a hovered cover.
+   Position (--lx/--ly) is set by JS; it fades in on hover. Lightweight — just a
+   moving gradient with a gentle blend, no per-pixel filter. */
+.case-card__right .shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(255, 249, 235, 0.55) 0%, rgba(255, 249, 235, 0.14) 32%, transparent 58%);
+  mix-blend-mode: soft-light;
+}
+.email { transition: transform 0.08s var(--ease-out); }
+.case-card__desc a .t-card-title { transition: color 0.15s var(--ease-out); }
+.piece__note a, .backlink a { transition: color 0.15s var(--ease-out); }
+
+/* Press feedback works on touch too (fires on tap), so it stays ungated. */
+.email:active { transform: scale(0.97); }
+
+/* Shimmer needs a positioning context for its ::after overlay. */
+.shimmer { position: relative; }
+
+/* Split-text entrance for section titles (characters built in main.js).
+   font-kerning: none keeps the split (inline-block) characters and the shimmer
+   ::after overlay aligned. Only active when JS is on. */
+html.js .t-h30 { font-kerning: none; }
+.st-word { display: inline-block; white-space: nowrap; }
+.st-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  transition-delay: calc(var(--i) * 0.028s);
+  will-change: opacity, transform;
+}
+.t-h30.st-in .st-char { opacity: 1; transform: none; }
+
+/* Hover states — gated so a tap doesn't leave a stuck :hover on touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  /* light gleam + a subtle cursor-driven hue shift (warmer/cooler as you pass) */
+  .case-card__right .shot:hover::after { opacity: 1; }
+  .case-card__right .shot:hover img {
+    transform: scale(1.02);
+    filter: hue-rotate(var(--hue, 0deg)) saturate(1.25);
+  }
+  /* email address shimmers on hover, like the titles/links */
+  .email:hover .email__text.shimmer::after { opacity: 1; animation: aurora-shimmer 7s ease-in-out infinite; }
+  .piece__note a:hover, .backlink a:hover { color: var(--text-primary); }
+
+  /* Aurora shimmer — palette hues drift through the title on hover. A duplicated
+     ::after layer (same text via data-text) fades in over the real text, so the
+     appearance is a smooth cross-fade and the base text stays legible beneath. */
+  .shimmer::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(42% 65% at 18% 22%, var(--shimmer-1) 0%, transparent 60%),
+      radial-gradient(40% 62% at 80% 10%, var(--shimmer-2) 0%, transparent 58%),
+      radial-gradient(46% 72% at 90% 80%, var(--shimmer-3) 0%, transparent 60%),
+      radial-gradient(40% 64% at 6% 84%, var(--shimmer-4) 0%, transparent 58%),
+      radial-gradient(64% 96% at 50% 55%, var(--shimmer-5) 0%, transparent 68%);
+    background-size: 180% 180%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+  }
+  .shimmer:hover::after { opacity: 1; animation: aurora-shimmer 7s ease-in-out infinite; }
+  /* card titles shimmer when hovering anywhere on the card, not just the title */
+  .case-card:hover .t-card-title.shimmer::after { opacity: 1; animation: aurora-shimmer 7s ease-in-out infinite; }
+}
+
+@keyframes aurora-shimmer {
+  0%   { background-position: 0% 50%; }
+  25%  { background-position: 50% 0%; }
+  50%  { background-position: 100% 50%; }
+  75%  { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal-target,
+  html.js .stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .case-card__right .shot:hover img,
+  .email:active { transform: none; }
+  /* keep shimmer colours on hover, but hold them still */
+  .shimmer:hover::after,
+  .email:hover .email__text.shimmer::after { animation: none; background-position: 50% 50%; }
+  /* hold the hero grain, clouds and bird still */
+  .hero::before,
+  .hero::after,
+  .hero__bird-img { animation: none; }
+  .hero__bird { transition: none; }
+}
+
+/* ==========================================================================
+   Responsive — reflow the 6-col desktop grid for tablet & phone.
+   ========================================================================== */
+
+/* ---------- Tablet (≤1024px): stack two-column blocks, drop grid indents ---------- */
+@media (max-width: 1024px) {
+  .case-card { flex-direction: column; }
+  .case-card__left,
+  .case-card__right { width: 100%; flex-basis: auto; }
+  .case-card__right { height: 300px; }
+  .case-card__tags { margin-top: 16px; }
+
+  .case-hero { flex-direction: column; height: auto; }
+  .case-hero__panel { width: 100%; flex-basis: auto; min-height: 200px; }
+  .case-hero__meta { padding: 16px 0; }
+  .case-hero__list { gap: 32px; }
+
+  .piece { flex-direction: column; }
+  .piece__title { width: 100%; flex-basis: auto; min-height: 200px; }
+
+  /* remove the desktop 424/212px indents; marker now trails the title inline */
+  .section-group { padding-right: 0; }
+  .work__head,
+  .text-section { padding-left: 0; }
+  .head-title .flower { position: static; }
+  .text-section .body { max-width: none; }
+  .shot-section__head,
+  .backlink { padding-left: 0; }
+
+  .hero__subtitle { width: 50%; }
+}
+
+/* ---------- Phone (≤640px): matches the 375px Figma — 8px margins, 4-col feel,
+   smaller type. Display size stays 42px; h30→24, card title→16, tags→10,
+   subtitle→14, lead/body→16, tagline→13. ---------- */
+@media (max-width: 640px) {
+  .page { padding: 0 8px; }        /* 8px outer margins */
+  .header { padding: 4px 8px; }
+  .sections { gap: 72px; }
+
+  /* mobile type scale */
+  .t-h30 { font-size: 24px; }
+  .t-card-title { font-size: 16px; }
+  .t-caps { font-size: 10px; letter-spacing: 0.5px; }
+  .section-title-sub { font-size: 14px; }
+
+  /* hero — same composition as desktop, just taller with a smaller tagline;
+     clouds sit behind the text (fixed) */
+  .hero { height: 220px; }
+  .hero__clouds { opacity: 1; object-position: center; }
+  .hero__title { top: 8px; left: 8px; }
+  .hero__subtitle {
+    right: 8px; bottom: 12px;
+    width: 336px; max-width: calc(100% - 16px);
+    font-size: 13px;
+  }
+
+  .work { gap: 32px; }
+
+  /* fig. 4 animation row: full-width, stacked in a column on phones */
+  .shot-anim-row { grid-template-columns: 1fr; gap: 12px; }
+
+  /* case cards stack; up to two shots share a row (a single shot fills it) */
+  .case-card { padding-top: 24px; gap: 16px; }
+  .case-card__left { gap: 16px; }
+  .case-card__desc .desc-text { width: 100%; }
+  .case-card__tags { gap: 24px; margin-top: 0; }
+  .case-card__right { flex-direction: row; height: 260px; gap: 4px; }
+  .case-card__right .shot:nth-child(n+3) { display: none; }
+  /* ignore per-image `span` weights on phones so covers stay 50/50 */
+  .case-card__right .shot { flex-grow: 1 !important; }
+
+  /* skills: each becomes an icon-beside-text row */
+  .cookies { flex-direction: column; gap: 24px; }
+  .cookie { flex-direction: row; align-items: flex-start; gap: 16px; }
+  .cookie__img { flex: 0 0 120px; width: 120px; height: 90px; }
+  .cookie__text { flex: 1 1 auto; }
+
+  /* case hero: colour panel over the meta block; input/results share a row */
+  .case-hero__panel { min-height: 240px; }
+  .case-hero__meta { padding: 16px 0; }
+  .case-hero__meta .lead { font-size: 16px; }
+  .case-hero__list { gap: 8px; }
+  .case-hero__list .thing { flex: 1 1 0; min-width: 0; }
+
+  /* case text & screenshot sections: tighter spacing between sections */
+  .section-group { gap: 24px; }
+  .shot-section { gap: 24px; }
+
+  /* prev/next nav: tighter on phones */
+  .case-nav { gap: 12px; }
+  .case-nav__name { font-size: 16px; }
+}
+
+/* ==========================================================================
+   Home — Memory lane
+   A wall of photos that float gently, then lift to the front (rest blur) as an
+   instant-photo card on tap. Motion is transform/opacity only (GPU-composited);
+   the drift runs only while the section is in view and pauses while a card is
+   open. Positions come from build.js as CSS custom properties per photo.
+   ========================================================================== */
+.memory-lane { display: flex; flex-direction: column; gap: 32px; }
+.ml-head { position: relative; padding-left: 424px; }  /* aligns with "Selected work" */
+
+/* The floating field. Height is held by an inline aspect-ratio (build.js), so
+   the % coordinates below scale with the container width. */
+.ml-field {
+  position: relative;
+  width: 100%;
+  transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+
+/* One floating photo. Placed by --x/--y/--w; the drift animation carries the
+   base rotation (--r) so hover-scale can live on the inner frame independently.
+   Paused by default — only runs when the section is in view (.ml-inview). */
+.ml-photo {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: rotate(var(--r));
+  animation: ml-drift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  animation-play-state: paused;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.memory-lane.ml-inview .ml-photo { animation-play-state: running; }
+
+.ml-photo__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* square — matches the card's image region for a
+                            seamless morph on open */
+  overflow: hidden;
+  background: #1f1e1d;
+  box-shadow: 0 6px 18px rgba(20, 6, 58, 0.12), 0 1px 3px rgba(20, 6, 58, 0.08);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), filter 0.3s var(--ease-out);
+}
+.ml-photo__frame img { width: 100%; height: 100%; object-fit: cover; }
+.ml-photo:focus-visible { outline: none; }
+.ml-photo:focus-visible .ml-photo__frame { box-shadow: 0 0 0 3px var(--text-primary); }
+
+/* Hover affordance — a subtle lift so the pile reads as interactive. Gated to
+   fine pointers (no stuck :hover on touch) and disabled while a card is open. */
+@media (hover: hover) and (pointer: fine) {
+  .memory-lane:not(.ml-focused) .ml-photo:hover { z-index: 5; }
+  .memory-lane:not(.ml-focused) .ml-photo:hover .ml-photo__frame {
+    transform: scale(1.04);
+    box-shadow: 0 16px 34px rgba(20, 6, 58, 0.24), 0 3px 8px rgba(20, 6, 58, 0.16);
+  }
+}
+
+/* Drift: a slow float-up + sway, returning to the start so it loops seamlessly.
+   Base rotation is baked into the keyframes (not a static transform). */
+@keyframes ml-drift {
+  0%   { transform: translate(0, 0) rotate(var(--r)); }
+  50%  { transform: translate(var(--dx), calc(var(--dy) * -1)) rotate(calc(var(--r) + var(--dr))); }
+  100% { transform: translate(0, 0) rotate(var(--r)); }
+}
+
+/* Focused state: the OTHER photos recede — blur + shrink, no flat backdrop.
+   The active photo is hidden because the card stands in its place. Blur/scale
+   live on the inner frame (the outer .ml-photo carries the drift transform). */
+.memory-lane.ml-focused .ml-photo:not(.is-active) .ml-photo__frame {
+  filter: blur(4px);   /* blur only — no scale, so the pile doesn't bounce */
+}
+.ml-photo.is-active { opacity: 0; }
+/* Freeze the drift while a card is open (higher specificity than .ml-inview). */
+body.ml-open .memory-lane .ml-photo { animation-play-state: paused; }
+
+/* ---- Falling leaves ----
+   A calm layer of small leaves drifting down behind the photos. Clipped to the
+   field, transform/opacity only, spawned by js/main.js after the section has
+   been in view a few seconds. The whole layer fades via .is-active. */
+.ml-leaves {
+  --edge: 40px;               /* width of the soft fade at each edge */
+  position: absolute;
+  inset: 0;
+  z-index: 0;                 /* behind the photos (later DOM siblings) */
+  overflow: hidden;           /* keep leaves inside the section */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+  /* Fade leaves out near all four edges (instead of a hard clip) by masking the
+     whole layer: two gradients intersected leave an opaque centre and soft sides. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
+    linear-gradient(to right,  transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent),
+    linear-gradient(to right,  transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  mask-composite: intersect;
+}
+.ml-leaves.is-active { opacity: 1; }
+
+/* Outer element: falls straight down at a CONSTANT speed (linear) — this is
+   what keeps the descent smooth instead of stop-and-go. Duration set inline. */
+.ml-leaf {
+  position: absolute;
+  top: 0;
+  display: block;
+  will-change: transform, opacity;
+  animation-name: ml-leaf-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+/* Inner element: the visible leaf. Rocks side to side + tilts a little on its
+   own gentle loop (ease-in-out, alternating), independent of the fall. */
+.ml-leaf__i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  /* the SVG shape is an alpha mask; the random palette colour is the background */
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: contain;  mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  animation-name: ml-leaf-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.ml-leaf--1 { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2216%22%20viewBox%3D%220%200%2020%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M9.27717%201.5569C6.50786%20-0.367999%204.70782%202.35894%204.15395%203.96303C2.71392%204.98209%201.15388%201.74562%200.553861%200L0%200.42461C0%202.80243%202.7693%205.09532%204.15395%205.94454C3.73856%206.65223%202.99085%208.83189%203.32316%2011.8891C3.65548%2014.9463%207.43096%2013.1629%209.27717%2011.8891C8.90793%2012.7383%208.55715%2014.6915%2010.108%2015.7106C11.6588%2016.7296%2013.5234%2014.8142%2014.2619%2013.7291C15.6927%2014.5311%2018.8036%2015.654%2019.8005%2013.7291C20.7975%2011.8042%2017.8159%2010.1906%2016.2004%209.6245C16.5697%209.01117%2017.0866%207.41653%2016.2004%205.94454C15.3142%204.47256%2012.508%205.33122%2011.2157%205.94454C11.7234%205.28404%2012.0465%203.4818%209.27717%201.5569Z%22%20fill%3D%22%23D3CDB7%22%2F%3E%20%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2216%22%20viewBox%3D%220%200%2020%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M9.27717%201.5569C6.50786%20-0.367999%204.70782%202.35894%204.15395%203.96303C2.71392%204.98209%201.15388%201.74562%200.553861%200L0%200.42461C0%202.80243%202.7693%205.09532%204.15395%205.94454C3.73856%206.65223%202.99085%208.83189%203.32316%2011.8891C3.65548%2014.9463%207.43096%2013.1629%209.27717%2011.8891C8.90793%2012.7383%208.55715%2014.6915%2010.108%2015.7106C11.6588%2016.7296%2013.5234%2014.8142%2014.2619%2013.7291C15.6927%2014.5311%2018.8036%2015.654%2019.8005%2013.7291C20.7975%2011.8042%2017.8159%2010.1906%2016.2004%209.6245C16.5697%209.01117%2017.0866%207.41653%2016.2004%205.94454C15.3142%204.47256%2012.508%205.33122%2011.2157%205.94454C11.7234%205.28404%2012.0465%203.4818%209.27717%201.5569Z%22%20fill%3D%22%23D3CDB7%22%2F%3E%20%3C%2Fsvg%3E"); }
+.ml-leaf--2 { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2226%22%20viewBox%3D%220%200%2020%2026%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M1.84615%2018.5091H3.69231C2.46154%2016.9667%200%2013.5734%200%2012.3394L4.30769%2016.6582L1.84615%2012.6479L4.5%2013.842C3.37179%2012.8137%202.76923%2011.9076%202.76923%2010.18L4.30769%2011.7225C4.10256%2010.4885%203.81538%207.71215%204.30769%206.4782L5.53846%209.56306L6.15385%207.40366L7.07692%209.56306L8.30769%204.01032L8.92308%205.24426L9.84615%200L10.4615%205.24426L11.0769%204.01032V9.25457L12.3077%207.40366L12.6154%209.56306C12.9231%208.53477%2013.5385%206.23141%2013.5385%205.24426C13.7436%206.4782%2014.0923%209.37797%2013.8462%2011.1055C14.4691%2010.7486%2015.6327%2010.0355%2015.9296%209.69188C15.9747%209.56967%2016%209.51886%2016%209.56306C16%209.5957%2015.9749%209.6395%2015.9296%209.69188C15.6599%2010.4226%2014.6811%2013.706%2014.1538%2014.4988L16.9231%2012.6479L14.7692%2016.3497C16.3077%2015.013%2019.5077%2012.216%2020%2011.7225L17.5385%2016.9667L19.0769%2016.6582C18.4615%2018.4063%2016.1231%2021.9025%2011.6923%2021.9025C11.4335%2021.9313%2012.3077%2023.5%2014.7692%2026C13.2552%2026%2010.2933%2021.9965%2010%2021.9992C7.02107%2022.0268%202.86188%2021.3605%201.84615%2018.5091Z%22%20fill%3D%22%23AEBFB9%22%2F%3E%20%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2226%22%20viewBox%3D%220%200%2020%2026%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M1.84615%2018.5091H3.69231C2.46154%2016.9667%200%2013.5734%200%2012.3394L4.30769%2016.6582L1.84615%2012.6479L4.5%2013.842C3.37179%2012.8137%202.76923%2011.9076%202.76923%2010.18L4.30769%2011.7225C4.10256%2010.4885%203.81538%207.71215%204.30769%206.4782L5.53846%209.56306L6.15385%207.40366L7.07692%209.56306L8.30769%204.01032L8.92308%205.24426L9.84615%200L10.4615%205.24426L11.0769%204.01032V9.25457L12.3077%207.40366L12.6154%209.56306C12.9231%208.53477%2013.5385%206.23141%2013.5385%205.24426C13.7436%206.4782%2014.0923%209.37797%2013.8462%2011.1055C14.4691%2010.7486%2015.6327%2010.0355%2015.9296%209.69188C15.9747%209.56967%2016%209.51886%2016%209.56306C16%209.5957%2015.9749%209.6395%2015.9296%209.69188C15.6599%2010.4226%2014.6811%2013.706%2014.1538%2014.4988L16.9231%2012.6479L14.7692%2016.3497C16.3077%2015.013%2019.5077%2012.216%2020%2011.7225L17.5385%2016.9667L19.0769%2016.6582C18.4615%2018.4063%2016.1231%2021.9025%2011.6923%2021.9025C11.4335%2021.9313%2012.3077%2023.5%2014.7692%2026C13.2552%2026%2010.2933%2021.9965%2010%2021.9992C7.02107%2022.0268%202.86188%2021.3605%201.84615%2018.5091Z%22%20fill%3D%22%23AEBFB9%22%2F%3E%20%3C%2Fsvg%3E"); }
+.ml-leaf--3 { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2211%22%20height%3D%2220%22%20viewBox%3D%220%200%2011%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M5.3393%2016.176C-4.16556%2014.4028%201.24124%203.48957%204.62966%200C14.122%208.37919%2011.3678%2015.3661%206.88782%2016.1965C5.98454%2016.3639%206.67365%2018.5292%206.43618%2019.5349C6.3692%2019.8185%206.05199%2020%205.98454%2020C5.76221%2019.9701%205.5472%2016.2148%205.3393%2016.176Z%22%20fill%3D%22%23F9E9BA%22%2F%3E%20%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2211%22%20height%3D%2220%22%20viewBox%3D%220%200%2011%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M5.3393%2016.176C-4.16556%2014.4028%201.24124%203.48957%204.62966%200C14.122%208.37919%2011.3678%2015.3661%206.88782%2016.1965C5.98454%2016.3639%206.67365%2018.5292%206.43618%2019.5349C6.3692%2019.8185%206.05199%2020%205.98454%2020C5.76221%2019.9701%205.5472%2016.2148%205.3393%2016.176Z%22%20fill%3D%22%23F9E9BA%22%2F%3E%20%3C%2Fsvg%3E"); }
+
+/* Constant descent + fade in at the top, out at the bottom. --fall (distance)
+   and --leaf-op (peak opacity) are set per-leaf by main.js. */
+@keyframes ml-leaf-fall {
+  0%   { transform: translateY(-30px); opacity: 0; }
+  8%   { opacity: var(--leaf-op, 0.85); }
+  92%  { opacity: var(--leaf-op, 0.85); }
+  100% { transform: translateY(var(--fall)); opacity: 0; }
+}
+/* Gentle side-to-side rock + slight tilt. --sway (px) and --rock (deg) per-leaf. */
+@keyframes ml-leaf-sway {
+  from { transform: translateX(calc(var(--sway) * -0.5)) rotate(calc(var(--rock) * -1)); }
+  to   { transform: translateX(calc(var(--sway) *  0.5)) rotate(var(--rock)); }
+}
+
+/* ---- Photo card: one white frame holding image + text + handwritten name ----
+   Positioned + morphed by js/main.js. On open the floating photo grows into the
+   .ml-card__img region (FLIP), and the frame + text scale/fade in around it. */
+.ml-modal[hidden] { display: none; }
+.ml-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: transparent;      /* no dim — the receding pile stays visible */
+  cursor: pointer;              /* tap anywhere to close */
+}
+/* Outer wrapper: pure positioning + the FLIP morph (translate/scale from the
+   thumbnail). Transform-origin 0,0 is what the FLIP math in main.js assumes —
+   don't add rotation or padding here. */
+.ml-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(760px, 92vw);
+  transform-origin: 0 0;
+  cursor: default;
+  will-change: transform;
+  transition: transform 0.4s var(--ease-out);
+}
+.ml-card:focus { outline: none; }
+
+/* Inner sheet: the tilt layer (center-pivot so the morph stays true). It holds
+   two layers: the white "chrome" (.ml-card__bg) and the content (.ml-card__inner).
+   Only the IMAGE morphs position/size; the chrome + text fade in/out on top, so
+   both open and close resolve cleanly to the bare thumbnail. */
+.ml-card__sheet {
+  position: relative;
+  width: 100%;
+  transform-origin: center;
+  transition: transform 0.4s var(--ease-out);
+}
+/* The white frame + shadow — a separate layer that fades with the text, leaving
+   just the image at the thumbnail hand-off. */
+.ml-card__bg {
+  /* ── Experiment with the open card's shadow here ──────────────────────────
+     Tweak this one value; it's the drop shadow of the open photo card.        */
+  --ml-card-shadow: 0 30px 70px rgba(20, 6, 58, 0.16), 0 6px 16px rgba(20, 6, 58, 0.08);
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  box-shadow: var(--ml-card-shadow);
+  transition: opacity 0.3s var(--ease-out) 0.06s;
+}
+.ml-card__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 16px;
+}
+.ml-card__img {
+  flex: 0 0 auto;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #1f1e1d;
+}
+.ml-card__img img { width: 100%; height: 100%; object-fit: cover; }
+.ml-card__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 4px 16px;
+  transition: opacity 0.3s var(--ease-out) 0.06s;   /* fades with the chrome */
+}
+.ml-card__desc { color: var(--text-primary); font-size: 17px; line-height: 1.35; }
+.ml-card__desc p { margin: 0 0 12px; }
+.ml-card__desc p:last-child { margin-bottom: 0; }
+.ml-card__desc a { text-decoration: underline; text-underline-offset: 2px; }
+.ml-card__name {
+  margin: auto 0 0;
+  padding-top: 16px;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1024px) {
+  .ml-head { padding-left: 0; }
+}
+
+/* ---- Phone: loose two-column grid; card stacks image-over-text ---- */
+@media (max-width: 640px) {
+  .memory-lane { gap: 24px; }
+  .ml-field {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    aspect-ratio: auto !important;   /* let content set the height */
+  }
+  .ml-photo {
+    position: static;
+    width: 100%;
+    transform: none;
+    animation: none;                 /* no drifting on phones */
+    will-change: auto;
+  }
+  /* broken-grid feel: alternate rotation + a dropped second column */
+  .ml-photo:nth-child(odd)  .ml-photo__frame { transform: rotate(-1.5deg); }
+  .ml-photo:nth-child(even) .ml-photo__frame { transform: rotate(1.5deg); }
+  .ml-photo:nth-child(even) { margin-top: 28px; }
+
+  .ml-card { width: min(88vw, 420px); }
+  .ml-card__inner { flex-direction: column; gap: 0; padding: 12px; }
+  .ml-card__img { width: 100%; }
+  .ml-card__body { padding: 12px 4px 0; }
+  .ml-card__desc { font-size: 15px; }
+  .ml-card__name { font-size: 34px; }
+}
+
+/* ---- Reduced motion: no morph or tilt, just a soft fade; no falling leaves ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ml-photo { animation: none !important; }
+  .ml-card { transition: opacity 0.2s ease !important; }
+  .ml-card__sheet { transition: none !important; }
+  .ml-leaves { display: none !important; }
+}

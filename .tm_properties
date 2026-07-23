@@ -1,0 +1,4 @@
+# TextMate: always indent with spaces (never tabs) in this project.
+# This is what keeps YAML front matter in content/*.md valid.
+softTabs = true
+tabSize = 2

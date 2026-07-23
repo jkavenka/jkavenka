@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teeter-Totter</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #170634; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+
+  var W = 420, H = 280;
+  canvas.width = W;
+  canvas.height = H;
+
+  var PLANK_W = 300, PLANK_H = 2, PIVOT_R = 6, SHAPE_SIZE = 64;
+  var pivotX = W / 2;
+  var pivotY = H / 2 + 20;
+  var plankCY = pivotY - 8;
+  var halfPlank = PLANK_W / 2;
+  var period = 2400;
+  var maxAngle = 8 * Math.PI / 180;
+
+  /* Teeter shapes — inlined from teeter02.svg (blue burst, left) and
+     teeter01.svg (magenta/yellow asterisk, right). No network request.
+     To change a shape, replace the raw <svg>…</svg> markup between the backticks. */
+  var SVG_LEFT = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32.0002 0C34.2528 9.97245 45.6968 14.7127 54.3412 9.25394C48.8825 17.8984 53.6227 29.3423 63.5951 31.5949C53.6227 33.8476 48.8825 45.2915 54.3412 53.9359C45.6968 48.4772 34.2528 53.2174 32.0002 63.1899C29.7476 53.2174 18.3036 48.4772 9.65922 53.9359C15.118 45.2915 10.3777 33.8476 0.405273 31.5949C10.3777 29.3423 15.118 17.8984 9.65922 9.25394C18.3036 14.7127 29.7476 9.97245 32.0002 0Z" fill="url(#paint0_radial_3120_27536)"/><defs><radialGradient id="paint0_radial_3120_27536" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(16.9926 10.2684) rotate(73.072) scale(48.8959 50.7289)"><stop stop-color="#7575FF"/><stop offset="1" stop-color="#4CF8FE"/></radialGradient></defs></svg>`;
+
+  var SVG_RIGHT = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M16.2879 57.9837L25.4608 35.2542L0.398438 33.3083L0.96062 24.1289L26.0216 26.0747L19.7066 2.14324L28.7947 0L35.1103 23.9336L56.2688 11.0877L61.3236 18.9385L40.1669 31.7834L59.5585 47.7773L53.592 54.7756L34.1993 38.7808L25.0264 61.5102L16.2879 57.9837Z" fill="url(#paint0_radial_3120_27537)"/><defs><radialGradient id="paint0_radial_3120_27537" cx="0" cy="0" r="1" gradientTransform="matrix(5.28489 43.8908 -106.984 6.08185 24.8746 7.08471)" gradientUnits="userSpaceOnUse"><stop stop-color="#F858FE"/><stop offset="0.524471" stop-color="#FF7C77"/><stop offset="1" stop-color="#F8FE39"/></radialGradient></defs></svg>`;
+
+  function svgImage(markup) {
+    var img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+    return img;
+  }
+  var imgLeft = svgImage(SVG_LEFT);
+  var imgRight = svgImage(SVG_RIGHT);
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Upward-only "carried by momentum" hop near a shape's highest point.
+  // The hump is 0 at both edges of its window, so it blends smoothly into the
+  // plank's own motion — no vertical snap on the way down. `pow(local, 1.35)`
+  // biases the peak just past the apex to keep a light inertial feel.
+  function bouncePeak(t, peakPhase) {
+    var d = t - peakPhase;
+    d = d - Math.round(d);            // wrap to [-0.5, 0.5]
+    var halfWin = 0.18;
+    if (Math.abs(d) > halfWin) return 0;
+    var local = (d + halfWin) / (2 * halfWin);   // 0..1 across the window
+    var skew = Math.pow(local, 1.35);
+    var bounce = Math.sin(Math.PI * skew);       // 0 at both edges → continuous
+    return -10 * bounce;
+  }
+
+  function draw(ts) {
+    if (!running) { queued = false; return; }
+    var t = REDUCED ? 0 : (ts / period) % 1;
+    var angle = REDUCED ? 0 : maxAngle * Math.sin(t * 2 * Math.PI);
+    var leftBounce = REDUCED ? 0 : bouncePeak(t, 0.25);
+    var rightBounce = REDUCED ? 0 : bouncePeak(t, 0.75);
+
+    ctx.clearRect(0, 0, W, H);
+
+    var leftTopY = plankCY + (-halfPlank) * Math.sin(angle) - PLANK_H / 2 * Math.cos(angle);
+    var rightTopY = plankCY + (halfPlank) * Math.sin(angle) - PLANK_H / 2 * Math.cos(angle);
+
+    var leftShapeX = pivotX + (-halfPlank) * Math.cos(angle) - SHAPE_SIZE / 2;
+    var leftShapeY = leftTopY - 8 - SHAPE_SIZE + leftBounce;
+    var rightShapeX = pivotX + (halfPlank) * Math.cos(angle) - SHAPE_SIZE / 2;
+    var rightShapeY = rightTopY - 8 - SHAPE_SIZE + rightBounce;
+
+    ctx.save();
+    ctx.translate(pivotX, plankCY);
+    ctx.rotate(angle);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fillRect(-halfPlank, -PLANK_H / 2, PLANK_W, PLANK_H);
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(pivotX, pivotY, PIVOT_R, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fill();
+
+    if (imgLeft.complete && imgLeft.naturalWidth > 0) ctx.drawImage(imgLeft, leftShapeX, leftShapeY, SHAPE_SIZE, SHAPE_SIZE);
+    if (imgRight.complete && imgRight.naturalWidth > 0) ctx.drawImage(imgRight, rightShapeX, rightShapeY, SHAPE_SIZE, SHAPE_SIZE);
+
+    requestAnimationFrame(draw);
+  }
+
+  /* Pause when scrolled out of view, resume when back. */
+  var running = false, queued = false;
+  function kick() { if (running && !queued) { queued = true; requestAnimationFrame(draw); } }
+  new IntersectionObserver(function (es) {
+    running = es[0].isIntersecting;
+    if (running) kick();
+  }, { threshold: 0.01 }).observe(canvas);
+</script>
+</body>
+</html>

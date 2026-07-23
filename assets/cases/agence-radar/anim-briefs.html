@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefs</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #170634; overflow: hidden; }
+  #outer { width: 420px; height: 280px; transform-origin: top left; }
+  .canvas { width: 420px; height: 280px; background: #170634; position: relative; overflow: hidden; }
+  #shape { position: absolute; left: 182px; top: 112px; width: 56px; height: 56px; }
+  .brief { position: absolute; width: 64px; height: 64px; }
+  #brief0 { left: 24px;  top: 24px; }
+  #brief1 { left: 332px; top: 24px; }
+  #brief2 { left: 24px;  top: 192px; }
+  #brief3 { left: 332px; top: 192px; }
+  @keyframes bounce {
+    0% { transform: scale(1); } 25% { transform: scale(1.12); }
+    50% { transform: scale(0.95); } 70% { transform: scale(1.06); }
+    85% { transform: scale(0.98); } 100% { transform: scale(1); }
+  }
+  .bouncing { animation: bounce 0.7s ease-in-out forwards; transform-origin: 32px 32px; }
+</style>
+</head>
+<body>
+<div id="outer">
+<div class="canvas">
+  <svg id="shape" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22.4893 9.55111C21.3085 4.88444 22.9106 0 28 0C33.0893 0 34.6916 4.88444 33.5107 9.55111C33.0525 11.3618 32.2888 14.5448 31.5258 17.7626C30.5929 21.6963 30.1265 23.6631 31.2317 24.7683C32.3369 25.8734 34.3037 25.407 38.2373 24.4742C41.4552 23.7111 44.6382 22.9475 46.4489 22.4893C51.1156 21.3085 56 22.9106 56 28C56 33.0893 51.1156 34.6916 46.4489 33.5107C44.6382 33.0525 41.4552 32.2888 38.2374 31.5258C34.3037 30.5929 32.3369 30.1265 31.2317 31.2317C30.1265 32.3369 30.593 34.3037 31.5258 38.2373C32.2889 41.4552 33.0525 44.6382 33.5107 46.4489C34.6915 51.1156 33.0894 56 28 56C22.9107 56 21.3084 51.1156 22.4893 46.4489C22.9475 44.6382 23.7112 41.4552 24.4742 38.2374C25.4071 34.3037 25.8735 32.3369 24.7683 31.2317C23.6631 30.1266 21.6963 30.593 17.7627 31.5258C14.5448 32.2889 11.3618 33.0525 9.55111 33.5107C4.88444 34.6915 0 33.0894 0 28C0 22.9107 4.88445 21.3084 9.55111 22.4893C11.3618 22.9475 14.5448 23.7112 17.7626 24.4742C21.6963 25.4071 23.6631 25.8735 24.7683 24.7683C25.8734 23.6631 25.407 21.6963 24.4742 17.7627C23.7111 14.5448 22.9475 11.3618 22.4893 9.55111Z" fill="url(#sg0)"/>
+    <path d="M15.82 20.44C18.3716 20.44 20.44 18.3716 20.44 15.82C20.44 13.2685 18.3716 11.2 15.82 11.2C13.2684 11.2 11.2 13.2685 11.2 15.82C11.2 18.3716 13.2684 20.44 15.82 20.44Z" fill="url(#sg1)"/>
+    <path d="M39.9 20.44C42.4516 20.44 44.52 18.3716 44.52 15.82C44.52 13.2685 42.4516 11.2 39.9 11.2C37.3484 11.2 35.28 13.2685 35.28 15.82C35.28 18.3716 37.3484 20.44 39.9 20.44Z" fill="url(#sg2)"/>
+    <path d="M15.82 44.52C18.3716 44.52 20.44 42.4516 20.44 39.9C20.44 37.3484 18.3716 35.28 15.82 35.28C13.2684 35.28 11.2 37.3484 11.2 39.9C11.2 42.4516 13.2684 44.52 15.82 44.52Z" fill="url(#sg3)"/>
+    <path d="M39.9 44.52C42.4516 44.52 44.52 42.4516 44.52 39.9C44.52 37.3484 42.4516 35.28 39.9 35.28C37.3484 35.28 35.28 37.3484 35.28 39.9C35.28 42.4516 37.3484 44.52 39.9 44.52Z" fill="url(#sg4)"/>
+    <defs>
+      <radialGradient id="sg0" cx="0" cy="0" r="1" gradientTransform="matrix(-14.7 18.9 -18.9 -14.7 28 29.4)" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFD0"/><stop offset="1" stop-color="#1CC54C"/></radialGradient>
+      <radialGradient id="sg1" cx="0" cy="0" r="1" gradientTransform="matrix(-14.7 18.9 -18.9 -14.7 28 29.4)" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFD0"/><stop offset="1" stop-color="#1CC54C"/></radialGradient>
+      <radialGradient id="sg2" cx="0" cy="0" r="1" gradientTransform="matrix(-14.7 18.9 -18.9 -14.7 28 29.4)" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFD0"/><stop offset="1" stop-color="#1CC54C"/></radialGradient>
+      <radialGradient id="sg3" cx="0" cy="0" r="1" gradientTransform="matrix(-14.7 18.9 -18.9 -14.7 28 29.4)" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFD0"/><stop offset="1" stop-color="#1CC54C"/></radialGradient>
+      <radialGradient id="sg4" cx="0" cy="0" r="1" gradientTransform="matrix(-14.7 18.9 -18.9 -14.7 28 29.4)" gradientUnits="userSpaceOnUse"><stop stop-color="#00FFD0"/><stop offset="1" stop-color="#1CC54C"/></radialGradient>
+    </defs>
+  </svg>
+
+  <svg style="position:absolute;left:0;top:0;width:420px;height:280px;pointer-events:none;" viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M182,140 H148 C137,140 137,129 137,118 V77 C137,66 127,56 116,56 H88" stroke="#5D5171" stroke-width="1"/>
+    <path d="M238,140 H272 C283,140 283,129 283,118 V77 C283,66 293,56 304,56 H332" stroke="#5D5171" stroke-width="1"/>
+    <path d="M182,140 H148 C137,140 137,151 137,162 V203 C137,214 127,224 116,224 H88" stroke="#5D5171" stroke-width="1"/>
+    <path d="M238,140 H272 C283,140 283,151 283,162 V203 C283,214 293,224 304,224 H332" stroke="#5D5171" stroke-width="1"/>
+  </svg>
+
+  <svg id="brief0" class="brief" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#2F1F49"/><path d="M20.3239 18.6199L19.3348 18.8215C18.1032 19.0726 17.3031 20.2746 17.5422 21.5147L20.5378 37.0517M28.6476 17.05L35.1638 15.7582L38.8377 15.0425C40.0791 14.8006 41.2804 15.6161 41.521 16.8639L46.4578 42.4689C46.6983 43.7166 45.887 44.9242 44.6457 45.166L43.6497 45.36M22.4814 46.9988L22.5022 47.1126C22.7314 48.3714 23.9383 49.2005 25.1884 48.9578L35.3242 46.9899M23.6071 41.9739L30.8553 41.9739M43.4492 35.4535V31.4262C43.4492 30.053 42.9065 28.7359 41.9405 27.7649C40.9744 26.7938 39.6641 26.2483 38.2979 26.2483H36.0085C35.5531 26.2483 35.1163 26.0665 34.7943 25.7428C34.4723 25.4191 34.2914 24.9801 34.2914 24.5223V22.221C34.2914 20.8478 33.7486 19.5307 32.7826 18.5597C31.8165 17.5886 30.5063 17.0431 29.14 17.0431H26.2782M23.6071 32.7727H33.9079M23.6071 37.4091H33.9079M23.6071 21.9545L28.1842 21.9545M36.5789 32.3864L38.0746 33.9318L40.969 30.8509M36.5789 37.0127L38.0746 38.5582L40.969 35.4773M29.7124 17.0431H22.2716C21.3238 17.0431 20.5545 17.8164 20.5545 18.7691V45.2341C20.5545 46.1868 21.3238 46.96 22.2716 46.96H41.7321C42.68 46.96 43.4492 46.1868 43.4492 45.2341V30.8509C43.4492 27.1889 42.002 23.6768 39.4258 21.0873C36.8497 18.4979 33.3556 17.0431 29.7124 17.0431Z" stroke="#FFB38B" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg id="brief1" class="brief" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#2F1F49"/><path d="M46.0811 19.7C46.0997 18.4294 45.0796 17.1493 43.815 17.1332L40.0723 17.0858L33.4295 17.0236M24.9606 16.8655L23.9512 16.8616C22.6942 16.8566 21.6662 17.8705 21.6477 19.1333L21.6234 20.7989M21.4167 34.9547L21.6234 20.7989M21.2939 45.0892L21.291 45.2048C21.2591 46.484 22.2719 47.5414 23.5453 47.5584L33.8694 47.6958M42.3524 47.7954L43.367 47.8083C44.6316 47.8243 45.6718 46.8073 45.6903 45.5367L46.491 26.0821M23.4193 40.3988L32.4025 42.2673M25.293 31.3904L35.3779 33.4881M24.3489 35.9297L29.2837 36.9561M38.0717 33.6537L39.2212 35.4714L42.6824 33.0444M36.3104 42.1216L37.46 43.9392L40.9211 41.5123M21.6234 20.7989L20.2133 20.9929C18.8187 21.1847 17.8574 22.4896 18.0876 23.8783L20.5931 38.9963M20.5931 38.9963L25.156 17.0586C25.35 16.1258 26.2606 15.5255 27.1886 15.7185L34.4735 17.2337C36.9181 17.7422 42.1696 18.8611 45.2322 19.5149C46.5454 19.7953 47.4018 21.0633 47.1656 22.3852C46.9451 23.6186 46.72 24.8508 46.491 26.0821M20.5931 38.9963L19.7667 42.969C19.5727 43.9018 20.1684 44.8155 21.0964 45.0085L40.1492 48.9714C41.0771 49.1644 41.9877 48.564 42.1818 47.6313C43.6744 40.4547 45.1511 33.2844 46.491 26.0821M35.7009 22.195L43.815 23.8149M38.0717 26.0821L42.9544 27.0341" stroke="#EFACFF" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg id="brief2" class="brief" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#2F1F49"/><path d="M27.0731 44.8495L40.2218 42.3676M24.7115 48.6404C24.8965 49.575 25.8013 50.1841 26.7311 50.0001L45.8213 46.2218C46.7511 46.0377 47.3556 45.1299 47.1706 44.1952C45.0101 33.2793 42.3947 23.9924 37.2949 13.9672C35.0396 19.5074 26.0162 19.6443 20.9226 20.6525C19.9928 20.8365 19.3883 21.7444 19.5732 22.679L19.9464 24.5643M24.7115 48.6404L19.2959 48.6404C17.9152 48.6404 16.7959 47.5211 16.7959 46.1404L16.7959 27.0643C16.7959 25.6836 17.9152 24.5643 19.2959 24.5643H19.9464M24.7115 48.6404L23.47 42.3676M25.2866 35.8235C25.2866 35.8235 35.9978 34.4882 40.4624 33.1291M26.1868 40.3716C26.1868 40.3716 36.1074 38.9823 42.533 37.3487M24.4373 31.5388C24.4373 31.5388 35.2853 30.2681 38.19 28.8432M23.4269 27.0155C23.4269 27.0155 30.846 26.3769 34.0364 25.0025M19.9464 24.5643L21.3268 31.5388M18.9411 31.5388H21.3268M21.3268 31.5388L22.3398 36.657M22.3398 36.657H18.9411V42.3676H23.47M22.3398 36.657L23.47 42.3676" stroke="#51E8FE" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg id="brief3" class="brief" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="32" fill="#2F1F49"/><path d="M28.8694 45.4823L38.024 44.8644M21.4455 20.119C20.4998 20.1829 19.7844 21.0062 19.8486 21.9567L21.3576 44.3131L21.6309 48.3616C21.6951 49.3122 22.5147 50.0319 23.4604 49.968L42.8767 48.6574C43.8224 48.5936 44.5378 47.7703 44.4737 46.8197C43.98 39.5062 43.4726 32.203 42.8248 24.9059C42.6432 22.8604 42.4506 20.8155 42.2442 18.7709M21.4455 20.119L37.3362 14.2482C37.3042 14.7136 37.3467 15.3035 37.5184 15.903M21.4455 20.119L22.5012 20.0478M42.2442 18.7709C42.2442 18.7709 32.5044 19.3726 28.8694 19.6179L22.5012 20.0478M42.2442 18.7709C40.7488 18.8933 39.6816 18.5641 38.9325 18.015M27.0588 31.2541L37.3362 30.5604M24.4571 27.744L39.6749 26.7744M37.5184 15.903L22.5012 20.0478M37.5184 15.903C37.7386 16.6722 38.1714 17.4571 38.9325 18.015M22.5012 20.0478L38.9325 18.015" stroke="#0CE596" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <canvas id="dash-canvas" width="420" height="280" style="position:absolute;top:0;left:0;width:420px;height:280px;pointer-events:none;"></canvas>
+</div>
+</div>
+
+<script>
+var BASE_W = 420;
+var outer = document.getElementById('outer');
+function applyScale() {
+  outer.style.transform = 'scale(' + (document.documentElement.clientWidth / BASE_W) + ')';
+}
+applyScale();
+window.addEventListener('resize', applyScale);
+
+var PATH_DEFS = [
+  "M 182,140 H 148 C 137,140 137,129 137,118 V 77 C 137,66 127,56 116,56 H 88",
+  "M 238,140 H 272 C 283,140 283,129 283,118 V 77 C 283,66 293,56 304,56 H 332",
+  "M 182,140 H 148 C 137,140 137,151 137,162 V 203 C 137,214 127,224 116,224 H 88",
+  "M 238,140 H 272 C 283,140 283,151 283,162 V 203 C 283,214 293,224 304,224 H 332",
+];
+var _svgNS = "http://www.w3.org/2000/svg";
+var _helperSvg = document.createElementNS(_svgNS, "svg");
+_helperSvg.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;";
+document.body.appendChild(_helperSvg);
+var pathEls = PATH_DEFS.map(function (d) {
+  var p = document.createElementNS(_svgNS, "path");
+  p.setAttribute("d", d);
+  _helperSvg.appendChild(p);
+  return p;
+});
+
+var cvs = document.getElementById('dash-canvas');
+var ctx = cvs.getContext('2d');
+var DASH_LEN = 25, TRAVEL_DURATION = 2200, PAUSE_DURATION = 3000;
+var currentTarget = -1, startTime = null, animId = null, schedTimer = null, running = false;
+var briefs = [0, 1, 2, 3].map(function (i) { return document.getElementById('brief' + i); });
+
+function pickNext() { var n; do { n = Math.floor(Math.random() * 4); } while (n === currentTarget); return n; }
+function triggerBounce(idx) {
+  var el = briefs[idx];
+  el.classList.remove('bouncing'); void el.offsetWidth; el.classList.add('bouncing');
+  el.addEventListener('animationend', function () { el.classList.remove('bouncing'); }, { once: true });
+}
+function clearDash() { ctx.clearRect(0, 0, BASE_W, 280); }
+function drawDash(pathEl, distanceTravelled) {
+  var totalLen = pathEl.getTotalLength();
+  var trailDist = distanceTravelled, leadDist = distanceTravelled + DASH_LEN;
+  var drawTrail = Math.max(0, trailDist), drawLead = Math.min(totalLen, leadDist);
+  if (drawLead <= drawTrail) return;
+  var STEPS = 20, step = (drawLead - drawTrail) / STEPS;
+  ctx.save(); ctx.lineWidth = 1; ctx.lineCap = 'butt';
+  for (var i = 0; i < STEPS; i++) {
+    var d0 = drawTrail + i * step, d1 = drawTrail + (i + 1) * step;
+    var alpha = ((d0 - trailDist) / DASH_LEN + (d1 - trailDist) / DASH_LEN) / 2;
+    var p0 = pathEl.getPointAtLength(Math.min(d0, totalLen - 0.01));
+    var p1 = pathEl.getPointAtLength(Math.min(d1, totalLen - 0.01));
+    ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
+    ctx.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')'; ctx.stroke();
+  }
+  ctx.restore();
+}
+function runTravel(targetIndex) {
+  currentTarget = targetIndex; startTime = null;
+  var pathEl = pathEls[targetIndex], totalLen = pathEl.getTotalLength();
+  function step(ts) {
+    if (!running) return;
+    if (!startTime) startTime = ts;
+    var progress = Math.min((ts - startTime) / TRAVEL_DURATION, 1);
+    // smoothstep: ease out of the shape, ease into the brief (not constant velocity)
+    var eased = progress * progress * (3 - 2 * progress);
+    var dist = -DASH_LEN + (totalLen + DASH_LEN) * eased;
+    clearDash(); drawDash(pathEl, dist);
+    if (progress < 1) { animId = requestAnimationFrame(step); }
+    else { clearDash(); triggerBounce(targetIndex); schedTimer = setTimeout(function () { runTravel(pickNext()); }, PAUSE_DURATION); }
+  }
+  animId = requestAnimationFrame(step);
+}
+
+/* Reduced motion: keep the static diagram, skip the traveling pulse + bounce. */
+var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Pause when scrolled out of view; resume the current leg when back. */
+new IntersectionObserver(function (es) {
+  var vis = es[0].isIntersecting;
+  if (vis && !running && !REDUCED) { running = true; runTravel(currentTarget < 0 ? 0 : currentTarget); }
+  else if (!vis && running) { running = false; cancelAnimationFrame(animId); clearTimeout(schedTimer); clearDash(); }
+}, { threshold: 0.01 }).observe(document.querySelector('.canvas'));
+</script>
+</body>
+</html>

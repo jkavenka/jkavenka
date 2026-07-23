@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+# Site-wide text. Edit here, then run `npm run build` (or just push — the
+# GitHub Action rebuilds for you).
+# ---------------------------------------------------------------------------
+name: Genia
+pronunciation: "[ˈzhɛnjə]"
+noun_label: "･ noun"
+tagline: "an independent interface designer coming from the world of cartography and linguistics 🇫🇷🇬🇧"
+email: insatiable.jk@gmail.com
+
+# Footer line. {year} fills in automatically. Set to "" to hide it entirely.
+footer: "© {year} Genia Yakovenko"
+
+clouds_image: assets/site/clouds
+
+work_title: Selected work
+work_subtitle: "Some of the projects I'm happy to have worked on over my 10 years as a lead or solo designer"
+work_marker: flower   # icon next to "Selected work" — see assets/icons/ for options
+
+# Order of the case cards on the home page — just rearrange these lines to reorder.
+# Each name is a file in content/cases/ (without the .md). A new case file you
+# don't list here still appears, at the end.
+case_order:
+  - agence-radar
+  - anyone
+  - omnomnom
+  - graftrading
+  - uniloan
+  - mercury
+  - apollon
+
+
+skills:
+  title: "What I'm really good at"
+  image: assets/site/nature
+  items:
+    - image: assets/site/web-app
+      title: Complex web apps
+      text: "I love designing apps with multi-user and multi-device environments, complex logic, and beautiful dashboards."
+    - image: assets/site/mvp
+      title: "MVP's"
+      text: "Having worked with tons of early-stage startups, I know how to test product-market fit, and iterate quickly."
+    - image: assets/site/landing
+      title: Landing pages
+      text: "I design and develop with vibe- or no-code pages that focus on conversion and storytelling."
+  note: "I occasionally teach design and also mentor at [Learn UI Design](https://www.learnui.design/), the greatest UI course on the planet."
+
+# ---------------------------------------------------------------------------
+# Memory lane — a wall of photos that float gently on the home page. Tap one
+# and it lifts to the front (the rest blur) as an instant-photo card with a
+# name + short note. Tap anywhere to close.
+#
+# To add a card:
+#   1. Drop one image into assets/memory-lane/ (avif/webp/png/jpg — extension
+#      is optional below, whichever file exists is used). Keep sources ≲1400px
+#      wide so the page stays light.
+#   2. Add an item here with its filename, title and a short text.
+#   3. Reorder by moving the lines; layout is scattered automatically.
+# Text may use markdown (links, *italics*). Aim for 1–2 sentences.
+# ---------------------------------------------------------------------------
+memory_lane:
+  title: Memory lane
+  subtitle: "These are startups and smaller projects I designed for. Even though every journey eventually ends, I cherish the memories of these collaborations and the brave folks who believed in their dreams."
+  marker: love   # icon next to the title — see assets/icons/ for options
+  items:
+    - image: assets/memory-lane/8bitpr.avif
+      title: 8bit PR
+      text: "A Budapest-based PR boutique focused on tech and VC communications. I had fun designing their bold logo and crafting their landing page with pixelated illustrations and animated scenes."
+    - image: assets/memory-lane/wineway.avif
+      title: Wine Way Lab
+      text: "Built a landing page for a relaunch of an acceleration program for WineTech startups. Went for an identity on the edge between tech and rustic winery vibe."
+    - image: assets/memory-lane/warden.avif
+      title: Warden Machinery
+      text: "Built a landing page for a deep-learning software that boosts efficiency in metal production and mining. Learned isometric illustration in the process."
+    - image: assets/memory-lane/french-invest.avif
+      title: French Invest
+      text: "Designed the logo and no-coded the landing page for an international network of French executive investors."
+    - image: assets/memory-lane/anycut.avif
+      title: AnyCut
+      text: "Designed a logo, a brutalist identity, a landing page and the whole web application for a startup that offered a super precise laser cutting cost calculator."
+    - image: assets/memory-lane/sponsero.avif
+      title: Sponsero
+      text: "Created the identity, built the landing page, and the blogger management platform design for an agency specialising in influencer marketing."
+    - image: assets/memory-lane/lm_kitchen.avif
+      title: Leroy Merlin Kitchen
+      text: "Designed a corporate innovation project commissioned by Leroy Merlin: a website dedicated to kitchens with an online kitchen builder."
+    - image: assets/memory-lane/decathlon.avif
+      title: Decathlon P&L
+      text: "Designed an internal tool for Decathlon to monitor and forecast sales across departments."
+    - image: assets/memory-lane/lm-facade.avif
+      title: Leroy Merlin Backsplash
+      text: "Prototyped and supervised the development of a tablet app for an immersive selection of a kitchen backsplash. The user tablet was connected to three flat TVs projecting a full-size model of a backsplash between two façades. The user feedback was great!"
+    - image: assets/memory-lane/accor
+      title: Accor Hotels Hackathon
+      text: "Designed and no-coded a website for Accor Hotels hackathon in 2018. Had great fun creating this hacker mode for the signup form."
