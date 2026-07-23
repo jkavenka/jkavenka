@@ -14,6 +14,7 @@ card_images:
 
 # ---- Case page ----
 hero_image: hero-omnomnom.jpg
+hero_color: "#2D2821"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 description: "A handy meal planner and nutrition tracker that pulls recipes from photos, sites, or social media. It creates interactive grocery lists, tracks dozens of nutrients, and personalises meals for your health goals."
 input: "App and landing page design, identity, illustrations, marketing collateral"

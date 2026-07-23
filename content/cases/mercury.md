@@ -16,6 +16,7 @@ card_images:
 
 # ---- Case page (draft — replace the copy below with your own) ----
 hero_image: hero-mercury.avif
+hero_color: "#BF8080"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 hero_text_color: "var(--text-primary)"
 description: "An internal collaborative web app replacing complex Excel files used to calculate costs of logistics services."

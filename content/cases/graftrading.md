@@ -16,6 +16,7 @@ card_images:
 
 # ---- Case page (draft — replace the copy below with your own) ----
 hero_image: hero-gt.avif
+hero_color: "#1E8E7C"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 # hero_text_color: "#000000"   # optional — colour of the title + year over the hero (default white)
 description: "GrafTrading was a personal website that sold Scalping courses, trading lessons, and robots to French-speaking audience around the world."

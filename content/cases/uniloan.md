@@ -16,6 +16,7 @@ card_images:
 
 # ---- Case page (draft — replace the copy below with your own) ----
 hero_image: hero-uniloan.avif
+hero_color: "#6DC344"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 description: "Uniloan is an online service that helps students maximise their loan acceptance chances via financial coaching and partnerships with leading banks."
 input: "App design, naming & identity, landing page, admin panel"

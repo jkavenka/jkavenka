@@ -139,6 +139,18 @@
   });
 })();
 
+/* ---- Hero image fade-in ----
+   The panel shows the image's average color as a placeholder; the image fades
+   in once decoded, so there's no jarring color→picture swap. Cached images
+   (already complete) get marked loaded right away. */
+(function () {
+  document.querySelectorAll(".case-hero__panel img.bg").forEach((img) => {
+    const show = () => img.classList.add("is-loaded");
+    if (img.complete && img.naturalWidth) show();
+    else { img.addEventListener("load", show, { once: true }); img.addEventListener("error", show, { once: true }); }
+  });
+})();
+
 /* ---- Click-to-copy email ---- */
 document.querySelectorAll(".email").forEach((btn) => {
   btn.addEventListener("click", async () => {

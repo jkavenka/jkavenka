@@ -481,6 +481,14 @@ a { color: inherit; text-decoration: none; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; z-index: 0;
 }
+/* Hero image fades in over the panel's placeholder tint (set to the image's
+   average color), so there's no hard swap from a flat rectangle to the picture.
+   Scoped to .js so the image is always visible without JavaScript. */
+.js .case-hero__panel img.bg { opacity: 0; transition: opacity 0.5s ease; }
+.js .case-hero__panel img.bg.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js .case-hero__panel img.bg { transition: none; }
+}
 .case-hero__panel canvas.hero-lamps {
   position: absolute; inset: 0; width: 100%; height: 100%;
   display: block; z-index: 0;

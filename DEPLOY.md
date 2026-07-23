@@ -50,6 +50,5 @@ Check it landed: `git ls-remote origin` should list a `refs/heads/main` line.
 
 ## Custom domain (when ready)
 
-Settings → Pages → **Custom domain** → enter the domain (adds a `CNAME` file),
-then point DNS at GitHub at your registrar and tick **Enforce HTTPS**. Ask for the
-exact DNS records once you've picked a domain.
+See **`CONNECT-DOMAIN.md`** for the full step-by-step — buying the domain, the
+exact DNS records to add, enabling HTTPS, and troubleshooting.

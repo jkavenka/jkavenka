@@ -15,7 +15,7 @@ card_images:
     
 # ---- Case page ----
 hero_image: hero-apollon.avif     # cover image for the header panel (or just drop a `hero.jpg` in this case's folder)
-hero_color: "#a24bff"    # fallback panel colour when there's no hero image
+hero_color: "#8991CA"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 description: "Apollon was an inspiring social network that sought to provide a way to share quality stories and build strong connections while minimising fakery and clutter that festers many of today's social media."
 input: "Brand identity, web app design, marketing collateral"
