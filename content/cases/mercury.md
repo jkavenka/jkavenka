@@ -10,13 +10,13 @@ card_background: "#1a1a1f"
 card_images:
   - src: cover-1.avif
     span: 2
-    outline: "#EFF4FB"
+    outline: "#B3B3B3"
   - src: cover-2.avif
     span: 1
 
 # ---- Case page (draft — replace the copy below with your own) ----
 hero_image: hero-mercury.avif
-hero_color: "#BF8080"    # placeholder tint = image average, hides the color→image swap
+hero_color: "#B3B3B3"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 hero_text_color: "var(--text-primary)"
 description: "An internal collaborative web app replacing complex Excel files used to calculate costs of logistics services."

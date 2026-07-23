@@ -6,7 +6,7 @@ tags: [identity, ux research, app design]
 
 # ---- Home card ----
 card_description: "Designed an inspiring social network to share quality content and longreads."
-card_background: "#221f23"
+card_background: "#FF3DB2"
 card_images:
   - src: cover-1.svg
     span: 1
@@ -15,7 +15,7 @@ card_images:
     
 # ---- Case page ----
 hero_image: hero-apollon.avif     # cover image for the header panel (or just drop a `hero.jpg` in this case's folder)
-hero_color: "#8991CA"    # placeholder tint = image average, hides the color→image swap
+hero_color: "#FF3DB2"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 description: "Apollon was an inspiring social network that sought to provide a way to share quality stories and build strong connections while minimising fakery and clutter that festers many of today's social media."
 input: "Brand identity, web app design, marketing collateral"

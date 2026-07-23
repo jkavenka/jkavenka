@@ -15,7 +15,7 @@ card_images:
 
 # ---- Case page (draft — replace the copy below with your own) ----
 hero_image: hero-anyone.avif
-hero_color: "#208C8E"    # placeholder tint = image average, hides the color→image swap
+hero_color: "#120B30"    # placeholder tint = image average, hides the color→image swap
 icon: icon.svg
 description: "Anyone empowers young actors to train seriously for acting without quitting their lives, as most of the training happens online with a mentor."
 input: "App design, landing page, admin panel, printed collateral"
