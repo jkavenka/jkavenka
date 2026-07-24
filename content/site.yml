@@ -94,3 +94,9 @@ memory_lane:
     - image: assets/memory-lane/accor
       title: Accor Hotels Hackathon
       text: "Designed and no-coded a website for Accor Hotels hackathon in 2018. Had great fun creating this hacker mode for the signup form."
+    - image: assets/memory-lane/contraview.avif
+      title: Contraview
+      text: "Deisgned the landing page for a company that provides biotech investors with AI-driven company reports, and a client app to request those reports."
+    - image: assets/memory-lane/tk
+      title: Thyssenkrupp
+      text: "Supervised prototyping key user flows for an automotive circularity platform as part of a corporate innovation initiative."
