@@ -944,7 +944,7 @@ body.ml-open .memory-lane .ml-photo { animation-play-state: paused; }
   overflow: hidden;           /* keep leaves inside the section */
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.7s var(--ease-out);
+  transition: opacity 0.7s var(--ease-out), filter 0.4s var(--ease-out);
   /* Fade leaves out near all four edges (instead of a hard clip) by masking the
      whole layer: two gradients intersected leave an opaque centre and soft sides. */
   -webkit-mask-image:
@@ -957,6 +957,8 @@ body.ml-open .memory-lane .ml-photo { animation-play-state: paused; }
   mask-composite: intersect;
 }
 .ml-leaves.is-active { opacity: 1; }
+/* When a card is open, the leaves recede with the rest of the pile. */
+.memory-lane.ml-focused .ml-leaves { filter: blur(4px); }
 
 /* Outer element: falls straight down at a CONSTANT speed (linear) — this is
    what keeps the descent smooth instead of stop-and-go. Duration set inline. */
